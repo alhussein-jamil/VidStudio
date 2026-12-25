@@ -1,0 +1,31 @@
+[project]
+name = "vidstudio"
+version = "1.0.0"
+description = "Local-first AI filmmaking and music-video production studio optimized for 8 GB VRAM GPUs"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "accelerate",
+    "diffusers",
+    "fastapi",
+    "hf-xet",
+    "librosa",
+    "mcp>=2.4",
+    "mmgp>=3.8",
+    "numpy",
+    "nvidia-ml-py",
+    "optimum-quanto",
+    "pillow",
+    "psutil",
+    "python-multipart",
+    "safetensors",
+    "soundfile",
+    "spandrel",
+    "torch",
+    "transformers",
+    "uvicorn[standard]",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend/tests"]

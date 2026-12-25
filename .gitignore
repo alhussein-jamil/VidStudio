@@ -1,0 +1,21 @@
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+
+# Runtime data (DB, generated media, uploads, logs, upscalers, LoRAs)
+data/
+
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
