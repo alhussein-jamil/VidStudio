@@ -1,0 +1,400 @@
+{
+  "timestamp": "2026-12-23T21:56:59Z",
+  "hardware": {
+    "os": "Linux 7.0.0-48-generic",
+    "kernel": "#48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026",
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "cpu_cores_physical": 14,
+    "cpu_cores_logical": 20,
+    "ram_total_gib": 61.2,
+    "ram_available_gib": 45.7,
+    "swap_total_gib": 32.0,
+    "disk_total_gib": 553.3,
+    "disk_free_gib": 199.1,
+    "gpu_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+    "gpu_vram_total_mib": 8192,
+    "gpu_vram_free_mib": 6297,
+    "gpu_compute_cap": "8.6",
+    "gpu_driver": "595.112.07",
+    "cuda_version": "13.2",
+    "torch_version": "2.16.0+cu132",
+    "supports_bf16": true,
+    "supports_native_fp8": false,
+    "recommended_profile": "HighRAM_LowVRAM",
+    "notes": [
+      "8 GB VRAM class paired with 61.2 GiB RAM: optimal strategy is mmgp HighRAM_LowVRAM (pinned RAM offloading) + INT8 weight quantization + SDPA.",
+      "Compute capability 8.6 (Ampere): native BF16/TF32 supported; no native FP8 tensor cores \u2014 prefer BF16 compute with INT8 weight quantization."
+    ]
+  },
+  "runs": [
+    {
+      "id": "flux2-klein-t2i-fast",
+      "model_id": "flux2-klein-4b",
+      "task": "t2i",
+      "preset": "fast",
+      "kind": "image",
+      "status": "ok",
+      "sample_rel": "samples/bench_flux2_klein_t2i_768x432.png",
+      "width": 768,
+      "height": 432,
+      "num_frames": 1,
+      "fps": 0.0,
+      "duration_s": 0.0,
+      "steps": 4,
+      "seed": 42,
+      "load_time_s": 18.64,
+      "gen_time_s": 7.13,
+      "sec_per_step": 1.782,
+      "peak_vram_mib": 4369.2,
+      "peak_ram_mib": 11023.3,
+      "gpu_telemetry": {
+        "gpu_util_avg_percent": 18.9,
+        "gpu_util_max_percent": 100.0,
+        "gpu_power_avg_w": 35.7,
+        "gpu_power_max_w": 93.2,
+        "nvml_vram_max_mib": 6272,
+        "samples": 102
+      },
+      "offload_info": {
+        "engine": "mmgp",
+        "profile": "HighRAM_LowVRAM",
+        "quantized": true,
+        "quantized_text_encoder": true,
+        "pinned_memory": "transformer",
+        "partial_pinning": true,
+        "budgets_mb": {
+          "transformer": 4797,
+          "*": 4297
+        },
+        "vram_safety_coefficient": 0.88,
+        "perc_reserved_mem_max": 0.25
+      },
+      "used_fallback": false,
+      "quality_check": {
+        "valid": true,
+        "width": 768,
+        "height": 432,
+        "mean_luma": 93.31,
+        "std_luma": 83.57,
+        "size_kb": 588.9
+      }
+    },
+    {
+      "id": "flux2-klein-t2i-balanced",
+      "model_id": "flux2-klein-4b",
+      "task": "t2i",
+      "preset": "balanced",
+      "kind": "image",
+      "status": "ok",
+      "sample_rel": "samples/bench_flux2_klein_t2i_1024x576.png",
+      "width": 1024,
+      "height": 576,
+      "num_frames": 1,
+      "fps": 0.0,
+      "duration_s": 0.0,
+      "steps": 4,
+      "seed": 42,
+      "load_time_s": 0.0,
+      "gen_time_s": 7.16,
+      "sec_per_step": 1.79,
+      "peak_vram_mib": 4529.5,
+      "peak_ram_mib": 11050.1,
+      "gpu_telemetry": {
+        "gpu_util_avg_percent": 88.0,
+        "gpu_util_max_percent": 100.0,
+        "gpu_power_avg_w": 73.8,
+        "gpu_power_max_w": 96.7,
+        "nvml_vram_max_mib": 6456,
+        "samples": 30
+      },
+      "offload_info": {
+        "engine": "mmgp",
+        "profile": "HighRAM_LowVRAM",
+        "quantized": true,
+        "quantized_text_encoder": true,
+        "pinned_memory": "transformer",
+        "partial_pinning": true,
+        "budgets_mb": {
+          "transformer": 4797,
+          "*": 4297
+        },
+        "vram_safety_coefficient": 0.88,
+        "perc_reserved_mem_max": 0.25
+      },
+      "used_fallback": false,
+      "quality_check": {
+        "valid": true,
+        "width": 1024,
+        "height": 576,
+        "mean_luma": 92.88,
+        "std_luma": 72.41,
+        "size_kb": 1050.7
+      }
+    },
+    {
+      "id": "flux2-klein-i2i-edit",
+      "model_id": "flux2-klein-4b",
+      "task": "i2i_edit",
+      "preset": "balanced",
+      "kind": "image",
+      "status": "ok",
+      "sample_rel": "samples/bench_flux2_klein_i2i_edit.png",
+      "width": 1024,
+      "height": 576,
+      "num_frames": 1,
+      "fps": 0.0,
+      "duration_s": 0.0,
+      "steps": 4,
+      "seed": 42,
+      "load_time_s": 0.0,
+      "gen_time_s": 8.75,
+      "sec_per_step": 2.188,
+      "peak_vram_mib": 5005.1,
+      "peak_ram_mib": 11073.1,
+      "gpu_telemetry": {
+        "gpu_util_avg_percent": 83.4,
+        "gpu_util_max_percent": 100.0,
+        "gpu_power_avg_w": 77.8,
+        "gpu_power_max_w": 96.8,
+        "nvml_vram_max_mib": 6720,
+        "samples": 37
+      },
+      "offload_info": {
+        "engine": "mmgp",
+        "profile": "HighRAM_LowVRAM",
+        "quantized": true,
+        "quantized_text_encoder": true,
+        "pinned_memory": "transformer",
+        "partial_pinning": true,
+        "budgets_mb": {
+          "transformer": 4797,
+          "*": 4297
+        },
+        "vram_safety_coefficient": 0.88,
+        "perc_reserved_mem_max": 0.25
+      },
+      "used_fallback": false,
+      "quality_check": {
+        "valid": true,
+        "width": 1024,
+        "height": 576,
+        "mean_luma": 50.43,
+        "std_luma": 58.74,
+        "size_kb": 1091.3
+      }
+    },
+    {
+      "id": "z-image-turbo-t2i-balanced",
+      "model_id": "z-image-turbo",
+      "task": "t2i",
+      "preset": "balanced",
+      "kind": "image",
+      "status": "ok",
+      "sample_rel": "samples/bench_z_image_turbo_1024x576.png",
+      "width": 1024,
+      "height": 576,
+      "num_frames": 1,
+      "fps": 0.0,
+      "duration_s": 0.0,
+      "steps": 9,
+      "seed": 42,
+      "load_time_s": 21.34,
+      "gen_time_s": 14.87,
+      "sec_per_step": 1.652,
+      "peak_vram_mib": 5431.3,
+      "peak_ram_mib": 16707.9,
+      "gpu_telemetry": {
+        "gpu_util_avg_percent": 39.5,
+        "gpu_util_max_percent": 100.0,
+        "gpu_power_avg_w": 48.0,
+        "gpu_power_max_w": 104.8,
+        "nvml_vram_max_mib": 7486,
+        "samples": 145
+      },
+      "offload_info": {
+        "engine": "mmgp",
+        "profile": "HighRAM_LowVRAM",
+        "quantized": true,
+        "quantized_text_encoder": true,
+        "pinned_memory": "transformer",
+        "partial_pinning": true,
+        "budgets_mb": {
+          "transformer": 4723,
+          "*": 4223
+        },
+        "vram_safety_coefficient": 0.88,
+        "perc_reserved_mem_max": 0.25
+      },
+      "used_fallback": false,
+      "quality_check": {
+        "valid": true,
+        "width": 1024,
+        "height": 576,
+        "mean_luma": 91.45,
+        "std_luma": 60.1,
+        "size_kb": 654.9
+      }
+    },
+    {
+      "id": "ltx-video-2b-t2v-fast",
+      "model_id": "ltx-video-2b",
+      "task": "t2v",
+      "preset": "fast",
+      "kind": "video",
+      "status": "ok",
+      "sample_rel": "samples/bench_ltx2b_t2v_fast.mp4",
+      "width": 512,
+      "height": 320,
+      "num_frames": 25,
+      "fps": 24.0,
+      "duration_s": 1.042,
+      "steps": 16,
+      "seed": 42,
+      "load_time_s": 13.67,
+      "gen_time_s": 8.28,
+      "sec_per_step": 0.517,
+      "peak_vram_mib": 4039.2,
+      "peak_ram_mib": 18068.5,
+      "gpu_telemetry": {
+        "gpu_util_avg_percent": 33.2,
+        "gpu_util_max_percent": 100.0,
+        "gpu_power_avg_w": 42.9,
+        "gpu_power_max_w": 88.0,
+        "nvml_vram_max_mib": 6044,
+        "samples": 89
+      },
+      "offload_info": {
+        "engine": "mmgp",
+        "profile": "HighRAM_LowVRAM",
+        "quantized": false,
+        "quantized_text_encoder": true,
+        "pinned_memory": "transformer",
+        "partial_pinning": true,
+        "budgets_mb": {
+          "transformer": 3621,
+          "*": 4021
+        },
+        "vram_safety_coefficient": 0.88,
+        "perc_reserved_mem_max": 0.25
+      },
+      "used_fallback": false,
+      "quality_check": {
+        "valid": true,
+        "frame_count": 25,
+        "mean_luma": 73.21,
+        "std_luma": 33.53,
+        "temporal_delta_mean": 1.96,
+        "temporal_delta_std": 0.29,
+        "size_kb": 132.3
+      }
+    },
+    {
+      "id": "ltx-video-2b-i2v-balanced",
+      "model_id": "ltx-video-2b",
+      "task": "i2v",
+      "preset": "balanced",
+      "kind": "video",
+      "status": "ok",
+      "sample_rel": "samples/bench_ltx2b_i2v_balanced.mp4",
+      "width": 704,
+      "height": 416,
+      "num_frames": 49,
+      "fps": 24.0,
+      "duration_s": 2.042,
+      "steps": 25,
+      "seed": 42,
+      "load_time_s": 8.54,
+      "gen_time_s": 26.92,
+      "sec_per_step": 1.077,
+      "peak_vram_mib": 4039.2,
+      "peak_ram_mib": 18933.2,
+      "gpu_telemetry": {
+        "gpu_util_avg_percent": 63.9,
+        "gpu_util_max_percent": 100.0,
+        "gpu_power_avg_w": 70.6,
+        "gpu_power_max_w": 100.3,
+        "nvml_vram_max_mib": 6046,
+        "samples": 147
+      },
+      "offload_info": {
+        "engine": "mmgp",
+        "profile": "HighRAM_LowVRAM",
+        "quantized": false,
+        "quantized_text_encoder": true,
+        "pinned_memory": "transformer",
+        "partial_pinning": true,
+        "budgets_mb": {
+          "transformer": 3619,
+          "*": 4019
+        },
+        "vram_safety_coefficient": 0.88,
+        "perc_reserved_mem_max": 0.25
+      },
+      "used_fallback": false,
+      "quality_check": {
+        "valid": true,
+        "frame_count": 49,
+        "mean_luma": 87.56,
+        "std_luma": 68.01,
+        "temporal_delta_mean": 2.91,
+        "temporal_delta_std": 6.35,
+        "size_kb": 467.4
+      }
+    },
+    {
+      "id": "wan22-ti2v-5b-anime-flf2v",
+      "model_id": "wan22-ti2v-5b",
+      "task": "i2v_flf2v_anime",
+      "preset": "fast",
+      "kind": "video",
+      "status": "ok",
+      "sample_rel": "samples/bench_wan22_5b_anime.mp4",
+      "width": 640,
+      "height": 384,
+      "num_frames": 25,
+      "fps": 16.0,
+      "duration_s": 1.562,
+      "steps": 16,
+      "seed": 777,
+      "load_time_s": 21.52,
+      "gen_time_s": 60.24,
+      "sec_per_step": 3.765,
+      "peak_vram_mib": 4732.8,
+      "peak_ram_mib": 20494.4,
+      "gpu_telemetry": {
+        "gpu_util_avg_percent": 70.9,
+        "gpu_util_max_percent": 100.0,
+        "gpu_power_avg_w": 72.2,
+        "gpu_power_max_w": 102.6,
+        "nvml_vram_max_mib": 7042,
+        "samples": 325
+      },
+      "offload_info": {
+        "engine": "mmgp",
+        "profile": "HighRAM_LowVRAM",
+        "quantized": true,
+        "quantized_text_encoder": true,
+        "pinned_memory": "transformer",
+        "partial_pinning": true,
+        "budgets_mb": {
+          "transformer": 4187,
+          "*": 4587
+        },
+        "vram_safety_coefficient": 0.88,
+        "perc_reserved_mem_max": 0.25
+      },
+      "used_fallback": false,
+      "quality_check": {
+        "valid": true,
+        "frame_count": 25,
+        "mean_luma": 121.77,
+        "std_luma": 86.57,
+        "temporal_delta_mean": 7.36,
+        "temporal_delta_std": 6.17,
+        "size_kb": 324.0
+      },
+      "upscale_realesrgan_anime_2x_s": 13.75
+    }
+  ]
+}
